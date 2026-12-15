@@ -20,7 +20,6 @@ const cfg=window.PORTAL_CONFIG||{}, configured=cfg.SUPABASE_URL&&!cfg.SUPABASE_U
 const client=configured?supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
 const login=document.getElementById('login'),work=document.getElementById('workspace'),loginMsg=document.getElementById('loginMsg');
 function msg(id,t){document.getElementById(id).textContent=t;}
-async function check(){
 async function check() {
     if (!client) return;
 
