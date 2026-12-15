@@ -16,8 +16,16 @@ main{max-width:850px;margin:35px auto;padding:0 20px}.card{background:#fff;borde
 <button type="submit">Guardar resolución</button></form><div id="uploadMsg" class="status">Los documentos publicados serán visibles para cualquier visitante.</div>
 <h2 style="margin-top:28px">Documentos registrados</h2><div id="records" class="note">Inicie sesión para cargar el listado.</div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
-const cfg=window.PORTAL_CONFIG||{}, configured = cfg.SUPABASE_URL &&
+const cfg = window.PORTAL_CONFIG || {};
+
+const configured = cfg.SUPABASE_URL &&
     !cfg.SUPABASE_URL.includes('TU-PROYECTO') &&
+    cfg.SUPABASE_ANON_KEY &&
+    cfg.SUPABASE_ANON_KEY.startsWith('sb_publishable_');
+
+const client = configured
+    ? supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY)
+    : null;
     cfg.SUPABASE_ANON_KEY &&
     cfg.SUPABASE_ANON_KEY.startsWith('sb_publishable_');
 const client=configured?supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
