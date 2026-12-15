@@ -50,7 +50,7 @@ async function check() {
     }
 }
 
-document.getElementById('signIn').onclick=async()=>{if(!client){msg('loginMsg','Primero configure config.js según LEEME.txt.');return;}const {error}=await client.auth.signInWithPassword({email:document.getElementById('email').value,password:document.getElementById('password').value});if(error){msg('loginMsg','No fue posible iniciar sesión. Verifique sus credenciales.');return;}await check();};
+document.getElementById('signIn').onclick=async()=>{if(!client){msg('loginMsg','Primero configure config.js según LEEME.txt.');return;}const {error}=await client.auth.signInWithPassword({email:document.getElementById('email').value,password:document.getElementById('password').value});if(error){msg('loginMsg','Error de acceso: '+error.message);return;}
 document.getElementById('logout').onclick=async()=>{await client.auth.signOut();work.classList.add('hidden');login.classList.remove('hidden');};
 document.getElementById('uploadForm').addEventListener('submit',async e=>{e.preventDefault();if(!client)return;const {data:{user}}=await client.auth.getUser();const {data:admin}=await client.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(!admin){msg('uploadMsg','No tiene permisos para publicar.');return;}
 const file=document.getElementById('pdf').files[0];if(!file||file.type!=='application/pdf'){msg('uploadMsg','Seleccione un archivo PDF válido.');return;}
